@@ -900,6 +900,57 @@
   a,button,summary,label,[role="button"],input,textarea,select{-webkit-user-drag:none!important;pointer-events:auto;}
   input,textarea,select,[contenteditable="true"]{-webkit-user-select:text!important;-moz-user-select:text!important;-ms-user-select:text!important;user-select:text!important;}
 </style>
+<script src="../config.js"></script>
+
+  <style id="sg-reviews-style">
+    .sg-rev-head { margin-bottom: 18px; }
+    .sg-rev-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sg-fbtn { padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; font-size: 12px; font-weight: 700; color: #475569; cursor: pointer; }
+    .sg-fbtn.is-on { background: #0F172A; color: #fff; border-color: #0F172A; }
+    .sg-rev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 768px) { .sg-rev-grid { grid-template-columns: 1fr; } }
+    .sg-rcard { border: 1px solid #e2e8f0; border-radius: 18px; background: #F8FAFC; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .sg-rcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 10px; font-size: 11px; }
+    .sg-badge-dark { background: #0F172A; color: #fff; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .sg-badge-amb { background: #FFF7ED; color: #D97706; border: 1px solid #FDE68A; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+    .sg-tr-link { background: none; border: none; padding: 0; font-weight: 800; color: #0F172A; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 12px; }
+    .sg-tr-link:hover { color: #D97706; }
+    .sg-mbtn { padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; color: #334155; cursor: pointer; }
+    .sg-modal { position: fixed; inset: 0; background: rgba(2,6,23,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+    .sg-modal.is-open { display: flex; }
+    .sg-modal-box { background: #fff; border-radius: 18px; max-width: 640px; width: 100%; padding: 20px; max-height: 85vh; overflow-y: auto; }
+    .sg-mobile-bar { display: none; }
+    @media (max-width: 1024px) {
+      body { padding-bottom: 64px; }
+      .sg-mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 999; background: #0F172A; border-top: 1px solid #1e293b; padding: 8px 12px; gap: 8px; }
+      .sg-mobile-bar a { flex: 1; text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; text-decoration: none; }
+    }
+    .sg-cross-branches { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(148,163,184,.25); font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .sg-cross-branches a { color: #FBBF24; text-decoration: none; font-weight: 700; }
+    /* 투명 배경 + 앞쪽 브랜드 로고 통일 (다크/라이트 배경 자동 대응) */
+    .btn-naver, .btn-kakao, .btn-insta {
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255,255,255,0.35) !important;
+    }
+    .btn-naver:hover, .btn-kakao:hover, .btn-insta:hover {
+      background: rgba(255,255,255,0.08) !important;
+      border-color: rgba(255,255,255,0.7) !important;
+    }
+    .panel .btn-naver, .panel .btn-kakao, .panel .btn-insta {
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    .panel .btn-naver:hover, .panel .btn-kakao:hover, .panel .btn-insta:hover {
+      background: #F8FAFC !important;
+      border-color: #0F172A !important;
+    }
+    .btn-naver .b-ic { color: #03C75A !important; }
+    .btn-kakao .b-ic { color: #FEE500 !important; }
+    .btn-insta .b-ic { color: #E4405F !important; }
+  </style>
+
 </head>
 <body>
 
@@ -918,6 +969,7 @@
   <nav class="side-nav" aria-label="사이드 메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page"><span class="ic" aria-hidden="true">◆</span>센터소개<span class="n">01</span></a>
     <a href="#trainers" data-tab="trainers"><span class="ic" aria-hidden="true">✦</span>트레이너<span class="n">02</span></a>
+    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
     <a href="#news" data-tab="news"><span class="ic" aria-hidden="true">★</span>가격표 · 새소식<span class="n">03</span></a>
     <a href="#faq" data-tab="faq"><span class="ic" aria-hidden="true">?</span>자주 묻는 질문<span class="n">04</span></a>
     <a href="#visit" data-tab="visit"><span class="ic" aria-hidden="true">◉</span>오시는 길<span class="n">05</span></a>
@@ -952,6 +1004,7 @@
   <nav class="tabs" aria-label="메뉴">
     <a href="#intro" data-tab="intro" class="is-active" aria-current="page">소개</a>
     <a href="#trainers" data-tab="trainers">트레이너</a>
+    <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
     <a href="#news" data-tab="news">가격·혜택</a>
     <a href="#faq" data-tab="faq">FAQ</a>
     <a href="#visit" data-tab="visit">오시는길</a>
@@ -1020,7 +1073,8 @@
           <div><b>전담 트레이너 8인</b><span>JUN·WOODY·양민석·LOUIS·PAUL·ERIC·SOL·JOO</span></div>
           <span class="ar" aria-hidden="true">→</span>
         </a>
-        <a href="#news" data-tab="news">
+        <a href="#reviews" data-tab="reviews"><span class="ic" aria-hidden="true">💬</span>회원 후기<span class="n">03</span></a>
+    <a href="#news" data-tab="news">
           <span class="qk">PRICE</span>
           <div><b>스타터 패키지 · 가격표</b><span>PT 8회+헬스 3개월 32만 · 체험 PT 4만</span></div>
           <span class="ar" aria-hidden="true">→</span>
@@ -1102,18 +1156,15 @@
       <div class="phead">
         <span class="eyebrow">Verified Trainers · 1:1 Coaching</span>
         <h2 class="sec" id="trainers-title">전담 트레이너 8인 · 전원 1:1 정규 50분 수업</h2>
-        <p class="sec-sub">AI 3D 체형분석으로 몸 상태를 먼저 확인한 뒤 다이어트, 체형교정, 통증·재활, 근력·기능향상, 시니어 케어까지 목적에 맞는 담당 트레이너를 1:1로 매칭해 드립니다. 사진을 누르시면 각 트레이너의 원본 프로필 카드를 크게 보실 수 있습니다.</p>
+        <p class="sec-sub">직급 구분 없이 1:1 전담 코칭을 진행하며, 각 트레이너의 상세 프로필 사진과 누적 회원 후기는 아래 자체 후기 아카이브의 트레이너 이름 또는 상담 시 안내되는 전용 개인 명함 페이지에서 확인하실 수 있습니다.</p>
       </div>
 
       <div class="tr-grid">
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="jun" aria-label="JUN 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/jun-thumb.jpg" alt="스퀘어짐 가좌점 JUN 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">JUN 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">체형교정·재활 처방</span><span class="tr-tag">통증케어</span><span class="tr-tag">운동 습관 형성</span></div>
@@ -1128,21 +1179,15 @@
                 <li><a href="https://blog.naver.com/squaregym6/222975842781" target="_blank" rel="noopener noreferrer"><strong>🎉캠프백 16기 시상식🎉</strong><span>정*아 회원 4위 — 체지방 -6kg·골격근 +2.1kg, 바디프로필까지 · 2023.1.5</span></a></li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="jun">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253411" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="woody" aria-label="WOODY 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/woody-thumb.jpg" alt="스퀘어짐 가좌점 WOODY 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">WOODY 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">자세·동작분석</span><span class="tr-tag">스포츠모델</span><span class="tr-tag">일상 컨디셔닝</span></div>
@@ -1155,21 +1200,15 @@
               <p>아직 WOODY 트레이너 단독 후기 글은 없습니다. 대신 가좌점 8인이 진행한 PT·스타터 패키지 회원 후기를 공식 블로그에 모아 두었습니다.</p>
               <a class="more" href="https://blog.naver.com/squaregym6?categoryNo=13" target="_blank" rel="noopener noreferrer">가좌점 블로그 회원 후기 전체 보기 →</a>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="woody">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253405" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="yang" aria-label="양민석 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/yang-thumb.jpg" alt="스퀘어짐 가좌점 양민석 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">양민석 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">체형교정</span><span class="tr-tag">기능향상</span><span class="tr-tag">영양·움직임 평가</span></div>
@@ -1182,21 +1221,15 @@
               <p>아직 양민석 트레이너 단독 후기 글은 없습니다. 체형교정·자세 후기는 가좌점 공식 블로그의 스타터 패키지 후기에서 함께 확인하실 수 있습니다.</p>
               <a class="more" href="https://blog.naver.com/squaregym6?categoryNo=13" target="_blank" rel="noopener noreferrer">가좌점 블로그 회원 후기 전체 보기 →</a>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="yang">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253420" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="louis" aria-label="LOUIS 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/louis-thumb.jpg" alt="스퀘어짐 가좌점 LOUIS 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">LOUIS 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">시니어·재활</span><span class="tr-tag">기능성 트레이닝</span><span class="tr-tag">체형관리</span></div>
@@ -1212,21 +1245,15 @@
                 <li><a href="https://blog.naver.com/squaregym6/222492769609" target="_blank" rel="noopener noreferrer"><strong>[성산동 헬스/성산동 pt] Louis 선생님_전*찬 회원님</strong><span>마른비만 회원 -20kg 감량 후 바디프로필, 골격근량 유지 · 2021.9.2</span></a></li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="louis">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253283" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="paul" aria-label="PAUL 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/paul-thumb.jpg" alt="스퀘어짐 가좌점 PAUL 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">PAUL 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">다이어트</span><span class="tr-tag">동작 교정</span><span class="tr-tag">멘탈 케어</span></div>
@@ -1242,21 +1269,15 @@
                 <li><a href="https://blog.naver.com/squaregym6/223627550743" target="_blank" rel="noopener noreferrer"><strong>[북가좌동PT / Paul 트레이너] 스타터 패키지 Before&amp;After 박*영 회원님</strong><span>3교대 근무 회원 100일 — -8.9kg, 체지방률 29.9→18.9% · 2024.10.21</span></a></li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="paul">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253375" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="eric" aria-label="ERIC 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/eric-thumb.jpg" alt="스퀘어짐 가좌점 ERIC 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">ERIC 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">역도·보디빌딩</span><span class="tr-tag">근력 향상</span><span class="tr-tag">효율적 강도</span></div>
@@ -1272,21 +1293,15 @@
                 <li><a href="https://blog.naver.com/squaregym6/223598967542" target="_blank" rel="noopener noreferrer"><strong>[Eric] 구*숙 회원님의 CAMP100 수상소감 및 BEFORE&amp;AFTER</strong><span>CAMP100 21기 1위 — 수상소감과 인바디 변화 · 2024.9.27</span></a></li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="eric">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253371" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="sol" aria-label="SOL 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/sol-thumb.jpg" alt="스퀘어짐 가좌점 SOL 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">SOL 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">입문자 코칭</span><span class="tr-tag">근막이완</span><span class="tr-tag">기구 사용법</span></div>
@@ -1302,21 +1317,15 @@
                 <li><a href="https://blog.naver.com/squaregym6/223787448823" target="_blank" rel="noopener noreferrer"><strong>[Sol팀장/가좌동PT] 홍*도 회원님 바디프로필! 인바디 BEFORE&amp;AFTER</strong><span>체지방률 13.6→6.3%, 주 5~6일 운동으로 완성 · 2025.3.7</span></a></li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="sol">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253366" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
 
         <article class="tr-card">
-          <button type="button" class="tr-photo-btn" data-poster="joo" aria-label="JOO 트레이너 프로필 원본 포스터 크게 보기">
-            <img src="images/trainers/joo-thumb.jpg" alt="스퀘어짐 가좌점 JOO 트레이너 프로필 사진" loading="lazy" decoding="async" width="480" height="600" />
-            <span class="tr-zoom-pill">🔍 프로필 원본 카드 보기</span>
-          </button>
+          
           <div class="tr-body">
             <div class="tr-top">
-              <span class="tr-role">PERSONAL TRAINER</span>
+              <span class="tr-role">트레이너</span>
               <h3 class="tr-name">JOO 트레이너</h3>
             </div>
             <div class="tr-tags"><span class="tr-tag">자세교정</span><span class="tr-tag">통증 재발 방지</span><span class="tr-tag">코어·안정성</span></div>
@@ -1330,10 +1339,7 @@
                 <li><a href="https://blog.naver.com/squaregym6/223841724569" target="_blank" rel="noopener noreferrer"><strong>[Joo트레이너/가좌동PT] 현* 회원님! 스타터패키지 체형변화 BEFORE&amp;AFTER</strong><span>10회 수업으로 둥근어깨·거북목·상승어깨 호전, 회원 후기 수록 · 2025.4.21</span></a></li>
               </ul>
             </div>
-            <div class="tr-actions">
-              <button type="button" class="btn btn-poster-open" data-poster="joo">프로필 카드 원본</button>
-              <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321/items/8253396" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>지정 상담 예약</span></a>
-            </div>
+            
           </div>
         </article>
       </div>
@@ -1380,6 +1386,19 @@
         <a class="btn btn-naver" href="https://booking.naver.com/booking/6/bizes/329321" target="_blank" rel="noopener noreferrer"><svg class="b-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"/></svg><span>네이버 PT 상담 예약</span></a>
       </div>
     </section>
+
+    <section class="panel" id="reviews" aria-labelledby="reviews-title">
+      <div class="phead sg-rev-head">
+        <span class="eyebrow">Verified Member Reviews</span>
+        <h2 class="sec" id="reviews-title">자체 회원 후기 아카이브</h2>
+        <p class="sec-sub">회원의 별도 서면 동의를 받아 성씨·연락처 없이 비식별 처리한 스퀘어짐 가좌점 실제 회원 후기입니다. 트레이너 이름을 누르면 해당 트레이너의 개인 명함으로 이동합니다.</p>
+      </div>
+      <div id="sg-cat-filters" class="sg-rev-filters"></div>
+      <div id="sg-type-filters" class="sg-rev-filters"></div>
+      <div id="sg-trainer-filters" class="sg-rev-filters"></div>
+      <div id="sg-review-grid" class="sg-rev-grid"></div>
+    </section>
+    
 
     <!-- 패널 3: 스타터 패키지 · 투명 가격표 · 새소식 -->
     <section class="panel" id="news" aria-labelledby="news-title">
@@ -1590,71 +1609,71 @@
           <summary><span class="q">Q01</span>스타터 패키지 가격과 포함 내용, 일일권·체험 PT 가격은 얼마인가요?</summary>
           <div class="faq-a"><p>스퀘어짐 가좌점은 네이버 플레이스에 대표 상품 가격을 공개합니다. 1:1 정규 50분 PT 8회와 헬스 3개월을 함께 이용하는 ‘스타터 패키지’가 320,000원이고, 1:1 50분 수업인 체험 PT는 40,000원입니다. 하루 이용하는 일일권은 20,000원이며, 네이버 영수증 리뷰를 작성하면 9,900원에 이용할 수 있습니다. 스타터 패키지에는 주 1회 인바디 측정, 주간 식단 기록, 매 수업 운동 일지 관리가 포함되며, 헬스 회원권(3·6·12개월)과 AI 3D 체형분석·PT 추가 회차는 상담 시 목표와 기간에 맞춰 안내합니다. 방문자 리뷰에서 ‘가격이 합리적이에요’를 고른 분이 189명입니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q02</span>PT를 꼭 등록하라고 영업하나요? 상담이 부담스럽지 않을까요?</summary>
           <div class="faq-a"><p>상담은 운동 목적과 현재 몸 상태를 먼저 확인하고 필요한 안내만 드리는 방식으로 진행하며, 등록을 재촉하지 않습니다. 방문자 리뷰에서 ‘상담이 자세해요’ 209명, ‘친절해요’ 342명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q03</span>300평 공간은 실제로 넓고, 퇴근 시간에도 기구를 기다려야 하나요?</summary>
           <div class="faq-a"><p>300평 규모에 프리웨이트존·머신존·유산소존·스트레칭 공간을 나눠 배치해 기구 사이 간격이 넉넉하고, 11년째 운영하며 동선을 계속 정리해 왔습니다. 방문자 리뷰에서 ‘기구가 다양해요’ 188명, ‘공간이 넓어요’ 110명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q04</span>가좌역·남가좌역에서 얼마나 가깝고, 운영 시간은 어떻게 되나요?</summary>
           <div class="faq-a"><p>경의중앙선 가좌역 4번 출구에서 221m(도보 3분) 거리이고, 6호선 남가좌역에서는 약 1km로 차량 4분·도보 15분입니다. 홍대입구역은 약 1.9km(차량 12분), 디지털미디어시티역은 약 1.9km(차량 11분) 거리입니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 상담 예약은 평일 11:00~23:00, 주말 10:00~17:00에 가능합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q05</span>샤워실·화장실 등 시설 청결과 기구 관리는 어떤가요?</summary>
           <div class="faq-a"><p>기구를 수시로 닦고 정리하며 전 구역 공기청정 시스템을 가동합니다. 남/녀 화장실을 구분해 운영하고, 방문자 리뷰에서 ‘시설이 깔끔해요’ 222명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q06</span>트레이너는 몇 명이고 수업은 어떻게 진행되나요?</summary>
           <div class="faq-a"><p>가좌점에는 JUN·WOODY·양민석·LOUIS·PAUL·ERIC·SOL·JOO 8명의 전담 트레이너가 있습니다. 수업은 모두 1:1 50분 정규 수업으로 진행되고, 예약 후 방문하면 전문상담 매니저가 AI 3D 체형분석과 인바디로 1차 분석을 한 뒤 희망 트레이너의 스케줄을 매칭해 프로그램을 안내합니다. 스타터 패키지는 주 1회 인바디 측정·주간 식단 기록·매 수업 운동 일지 관리가 포함됩니다. 방문자 리뷰에서 ‘자세를 꼼꼼히 봐주세요’ 119명, ‘수업이 체계적이에요’ 118명, ‘선생님 실력이 좋아요’ 47명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q07</span>차로 방문해도 주차가 편한가요? 몇 시간 무료인가요?</summary>
           <div class="faq-a"><p>영보빌딩(구 영보웨딩건물)·가자연세병원 주차장을 3시간까지 무료로 지원합니다. 주차장은 매장 입구 바로 옆(약 20m)에 있어 차에서 내려 바로 들어오실 수 있고, 장애인 주차구역도 마련되어 있습니다. 1:1 50분 PT 수업과 유산소 운동, 샤워까지 마쳐도 3시간 안에 충분합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q08</span>운동을 처음 시작하는데, 초보자도 눈치 보지 않고 다닐 수 있나요?</summary>
           <div class="faq-a"><p>운동이 처음인 분을 기준으로 기구 사용법과 자세, 호흡부터 안내합니다. AI 3D 체형분석기로 체형 불균형·자세·근육 밸런스를 확인한 뒤 목표에 맞는 트레이너를 매칭하고, 강매 없는 1:1 상담으로 진행합니다. 체험 PT(1:1 50분, 40,000원)로 먼저 수업 호흡을 경험해 보실 수 있으며, 방문자 리뷰에서 ‘친절해요’ 342명, ‘맞춤 케어를 잘해줘요’ 66명이 선택했습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q09</span>지금 등록하면 어떤 할인과 혜택이 있나요?</summary>
           <div class="faq-a"><p>네이버 플레이스 쿠폰 5종(20,000원 할인, 회원권 1개월 추가, 10% 할인, 10,100원 할인, 알림받기 고객 3D체형분석+맞춤루틴표)을 내려받아 사용할 수 있습니다. 네이버 예약 후 방문하면 회원권 당일 등록 시 10,000원 할인 쿠폰을, 알림받기 고객이 PT·헬스 패키지를 당일 등록하면 20,000원 할인 쿠폰을 드립니다. 기존 회원 소개로 등록하면 헬스 3개월권·6개월권을 50% 할인해 드리며(1인당 최대 3명, 회원권 단독, 타 이벤트 중복 불가), 학생·수험생은 12월 한정으로 1:1 PT 15회+헬스 3개월+운동복 포함 660,000원(선착순 5명) 패키지를 이용할 수 있습니다. 12월 신규 회원권은 월 3만 원대 할인에 네이버 리뷰 작성 시 1만 원 추가 할인이 적용되며, 헬스장 이용료는 문화비 소득공제(총급여 7,000만 원 이하, 연 300만 원 한도) 대상입니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q10</span>1개월만 짧게 다니거나 하루만 이용할 수 있나요?</summary>
           <div class="faq-a"><p>네, 짧게 시작하실 수 있습니다. 하루만 이용하는 일일권은 20,000원이고 네이버 영수증 리뷰를 작성하면 9,900원입니다. 수업을 먼저 경험해 보려면 1:1 50분 체험 PT(40,000원)를, 운동을 본격적으로 시작하려면 1:1 50분 PT 8회와 헬스 3개월이 포함된 스타터 패키지(320,000원)를 선택하시면 됩니다. 회원권 3개월·6개월·12개월과 시설 이용 조건은 네이버 예약 또는 전화 상담으로 안내받으실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q11</span>24시간 운영하나요? 주말과 휴무일은 어떻게 되나요?</summary>
           <div class="faq-a"><p>24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 가좌역 4번 출구에서 도보 3분(221m)이고 영보빌딩·가자연세병원 주차장을 3시간 무료로 이용하실 수 있어, 퇴근 후 늦은 시간과 주말 낮 시간대 이용에 적합합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q12</span>건물 지하 1층인데 공기나 환기는 괜찮은가요?</summary>
           <div class="faq-a"><p>전 구역에 공기청정 시스템을 가동하고 기구를 수시로 닦아 정리합니다. 300평 공간에 프리웨이트존·머신존·유산소존·스트레칭 공간을 나눠 두어 사람이 몰리는 시간에도 동선이 겹치지 않고, 남/녀 화장실을 구분해 운영합니다. 방문자 리뷰에서 ‘시설이 깔끔해요’ 222명이 선택했고, 지하 매장임에도 먼지·냄새 걱정이 덜하다는 평가가 이어집니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q13</span>해지나 환불 조건은 어떻게 확인할 수 있나요?</summary>
           <div class="faq-a"><p>상품과 기간에 따라 조건이 달라질 수 있어, 등록 전 상담에서 확인하시는 것이 가장 정확합니다. 가좌점은 11년째 운영하며 가격표와 포함 내역을 네이버 플레이스에 공개하고 있고, 체험 PT(40,000원, 네이버 예약 50% 쿠폰 시 20,000원·패키지 등록 시 전액 차감)나 일일권(20,000원, 리뷰 시 9,900원)으로 먼저 경험한 뒤 결정하실 수 있습니다. 계약 관련 문의는 전화와 네이버 예약 상담으로 받습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q14</span>재활·통증케어 PT는 어느 트레이너에게 받을 수 있나요?</summary>
           <div class="faq-a"><p>재활·통증케어는 LOUIS 트레이너(생활스포츠지도사 1급·2급(보디빌딩), 노인스포츠지도사, 스포츠마사지 1급)와 JUN 트레이너(스포츠재활처방사 1급, 생활운동처방사 1급, HTA Expert Course)가 담당합니다. 공개된 후기로는 무릎 연골 수술과 골반 측굴이 있던 김*선 회원이 LOUIS 트레이너와 2~3개월 만에 통증이 줄고 99.9kg에서 67.7kg까지 감량했고, 근력 저하로 시작한 정*아 회원은 JUN 트레이너와 바디프로필을 완성했습니다. 방문 시 AI 3D 체형분석(모티피지오 프로)과 인바디로 통증 부위와 가동범위를 먼저 확인한 뒤 배정합니다. 근거 후기는 공식 블로그의 김*선 회원(2023.12.29), 정*아 회원(2022.12.21) 글에서 확인하실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q15</span>체형교정·자세교정 PT는 누구에게 받나요?</summary>
           <div class="faq-a"><p>체형교정은 JOO 트레이너(운동처방사 2급, 스포츠테이핑 2급, BASTM Technique·TRX), 양민석 트레이너(FMS lv.1, NSCA 케틀벨 트레이닝 연수, 스포츠영양코치(SNC), 지도경력 5년), JUN 트레이너(체형관리사 1급, 체형교정운동·자세체형평가 수료)가 담당합니다. JOO 트레이너는 10회 수업으로 둥근어깨·거북목·상승어깨가 호전된 현* 회원 후기를 블로그에 공개했고, 네이버 방문자 리뷰에서 ‘자세를 꼼꼼히 봐주세요’를 고른 분이 119명입니다. 체형 불균형은 AI 3D 체형분석으로 좌우 균형과 자세를 먼저 측정한 뒤 교정 순서를 정합니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q16</span>다이어트 PT는 어느 트레이너가 잘하나요?</summary>
           <div class="faq-a"><p>다이어트는 PAUL 트레이너(국제퍼스널트레이닝지도자, 다이어트 운동 컨설턴트 2급)와 SOL 트레이너(생활스포츠지도사 2급(보디빌딩), 대한운동사협회(KACEP) 정회원)가 대표적입니다. PAUL 트레이너는 3교대 근무 회원이 100일 동안 8.9kg을 감량하고 체지방률이 29.9%에서 18.9%로 내려간 후기를, SOL 트레이너는 임*린 회원이 14.2kg을 감량하고 체지방률이 21.1%p 줄어든 후기를 공식 블로그에 남겼습니다. 스타터 패키지(1:1 50분 PT 8회 + 헬스 3개월, 320,000원)에는 주 1회 인바디 측정과 주간 식단 기록이 포함됩니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q17</span>근력 향상·바디프로필 PT는 누구에게 받나요?</summary>
           <div class="faq-a"><p>근력·바디프로필은 ERIC 트레이너(경남체육고 역도·보디빌딩부, 경남대 스포츠학과, 2016 Mr.Korea 6위)와 SOL·LOUIS 트레이너(생활스포츠지도사(보디빌딩))가 담당합니다. ERIC 트레이너는 문*양 회원이 14.5kg을 감량하고 체지방률 8.8%까지 만든 바디프로필 후기와, 황*총 회원이 82.4kg에서 60.8kg까지 감량한 후기를 블로그에 공개했습니다. 바디프로필은 PT 패키지와 별도로 식단과 촬영 일정을 함께 상담하며, 체험 PT(1:1 50분, 40,000원)로 수업 호흡을 먼저 경험하실 수 있습니다.</p></div>
         </details>
-        <details class="faq">
+        <details class="faq" open>
           <summary><span class="q">Q18</span>필라테스나 여성 전용 수업도 있나요?</summary>
           <div class="faq-a"><p>가좌점은 300평 헬스·1:1 PT 센터로, 여성 회원도 남성과 동일하게 1:1 50분 PT로 진행합니다. 리포머 등 필라테스 기구 수업과 여성 전용 시간대 운영 여부는 시기별로 달라질 수 있어 방문 상담에서 확인해 드립니다. 여성 회원 후기로는 임*린 회원(체지방률 37.9%→16.8%), 김*정 회원(66.8kg→55.4kg), 이*경 회원(체지방률 36.6%→28.1%), 박*영 회원(체지방률 29.9%→18.9%), 윤*정 회원(바디프로필)이 공식 블로그에 공개되어 있습니다.</p></div>
         </details>
@@ -1937,6 +1956,137 @@
     }, true);
   })();
 </script>
+
+
+  <div id="sg-media-modal" class="sg-modal" onclick="sgCloseModal()">
+    <div class="sg-modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px;">
+        <div>
+          <div id="sg-mm-sub" style="font-size:11px;font-weight:700;color:#D97706;"></div>
+          <div id="sg-mm-title" style="font-size:15px;font-weight:800;color:#0F172A;"></div>
+        </div>
+        <button type="button" onclick="sgCloseModal()" style="border:none;background:none;font-size:16px;font-weight:800;cursor:pointer;">✕</button>
+      </div>
+      <div id="sg-mm-body" style="font-size:12px;color:#334155;"></div>
+    </div>
+  </div>
+
+  <div class="sg-mobile-bar" aria-label="모바일 빠른 메뉴">
+    <a href="#reviews" style="background:#1e293b;color:#fff;">💬 회원후기</a>
+    <a href="#news" style="background:#1e293b;color:#fff;">💰 가격표</a>
+    <a href="https://m.booking.naver.com/booking/6/bizes/329321/items/3790714?theme=place&lang=ko&area=ple" target="_blank" rel="noopener noreferrer" onclick="window.sgTrack && window.sgTrack('click_naver_booking',{branch_code:'gajwa',source:'mobile_bar'})" style="background:transparent;border:1px solid rgba(255,255,255,0.35);color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M13.8 12.6L10.0 7H7v10h3.2v-5.6L14.0 17H17V7h-3.2v5.6z" fill="#fff"/></svg><span>네이버 예약</span></a>
+  </div>
+
+  <script>
+    (function() {
+      var BRANCH = "gajwa";
+      var cfg = window.SQUAREGYM_ARCHIVE_CONFIG || {};
+      var allReviews = [];
+      var fCat = "전체", fType = "전체", fTr = "all";
+
+      window.sgCloseModal = function() {
+        document.getElementById("sg-media-modal").classList.remove("is-open");
+      };
+
+      window.sgOpenCard = function(tid) {
+        var tr = (cfg.FALLBACK_TRAINERS || []).find(function(x){ return x.trainer_id === tid; });
+        if (!tr) return;
+        if (window.sgTrack) window.sgTrack("click_trainer_card", { branch_code: BRANCH, trainer_id: tid });
+        location.href = "../card.html?slug=" + encodeURIComponent(tr.card_slug);
+      };
+
+      window.sgOpenMedia = function(rid, tab) {
+        var r = allReviews.find(function(x){ return x.id === rid; });
+        if (!r || !r.media) return;
+        var m = r.media, tabs = [];
+        if (r.consent_inbody && m.inbody) tabs.push({ k: "inbody", l: "📊 인바디" });
+        if (r.consent_diet && m.diet) tabs.push({ k: "diet", l: "🍽️ 식단" });
+        if (r.consent_photo && m.photo) tabs.push({ k: "photo", l: "📸 비포·애프터" });
+        if (r.consent_log && m.log) tabs.push({ k: "log", l: "📝 운동 일지" });
+        if (!tabs.length) return;
+        var cur = tabs.some(function(t){ return t.k === tab; }) ? tab : tabs[0].k;
+        var d = m[cur] || {};
+        if (window.sgTrack) window.sgTrack("view_review_media", { branch_code: BRANCH, media_type: cur });
+        document.getElementById("sg-mm-sub").textContent = (r.trainer_name || "") + " · " + (r.progress_label || r.category);
+        document.getElementById("sg-mm-title").textContent = r.member_label + " 인증 자료";
+        var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">' + tabs.map(function(t){
+          return '<button type="button" onclick="sgOpenMedia(\'' + rid + '\',\'' + t.k + '\')" class="sg-fbtn ' + (t.k === cur ? 'is-on' : '') + '">' + t.l + '</button>';
+        }).join('') + '</div>';
+        if (d.image) h += '<img src="' + d.image + '" style="width:100%;max-height:50vh;object-fit:contain;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:10px;" />';
+        if (d.note) h += '<div style="padding:12px;background:#F8FAFC;border:1px solid #e2e8f0;border-radius:10px;">' + d.note + '</div>';
+        document.getElementById("sg-mm-body").innerHTML = h;
+        document.getElementById("sg-media-modal").classList.add("is-open");
+      };
+
+      function renderReviews() {
+        var cats = ["전체", "다이어트", "바디 밸런스(체형 교정)", "통증·재활 케어"];
+        document.getElementById("sg-cat-filters").innerHTML = cats.map(function(c){
+          return '<button type="button" onclick="sgSetCat(\'' + c + '\')" class="sg-fbtn ' + (fCat === c ? 'is-on' : '') + '">' + c + '</button>';
+        }).join("");
+
+        var types = ["전체", "스타터 PT (1~2개월)", "6개월 이상 장기 PT"];
+        document.getElementById("sg-type-filters").innerHTML = types.map(function(tp){
+          return '<button type="button" onclick="sgSetType(\'' + tp + '\')" class="sg-fbtn ' + (fType === tp ? 'is-on' : '') + '">' + (tp === "전체" ? "전체 기간" : tp) + '</button>';
+        }).join("");
+
+        var bTrainers = (cfg.FALLBACK_TRAINERS || []).filter(function(t){ return t.branch_code === BRANCH && t.is_active !== false; });
+        document.getElementById("sg-trainer-filters").innerHTML =
+          '<button type="button" onclick="sgSetTr(\'all\')" class="sg-fbtn ' + (fTr === 'all' ? 'is-on' : '') + '">트레이너 전체</button>' +
+          bTrainers.map(function(t){
+            return '<button type="button" onclick="sgSetTr(\'' + t.trainer_id + '\')" class="sg-fbtn ' + (fTr === t.trainer_id ? 'is-on' : '') + '">' + t.name_title + '</button>';
+          }).join("");
+
+        var list = allReviews.filter(function(r){
+          if (fCat !== "전체" && r.category !== fCat) return false;
+          if (fType !== "전체" && r.member_type !== fType) return false;
+          if (fTr !== "all" && r.trainer_id !== fTr) return false;
+          return true;
+        });
+
+        var grid = document.getElementById("sg-review-grid");
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px 16px;border:1px dashed #cbd5e1;border-radius:16px;color:#64748b;font-size:13px;">실제 회원 동의 후기가 등록되면 이 영역에 순차 누적됩니다.</div>';
+          return;
+        }
+        grid.innerHTML = list.map(function(r){
+          var m = r.media || {}, btns = [];
+          if (r.consent_inbody && m.inbody) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'inbody\')" class="sg-mbtn">📊 인바디</button>');
+          if (r.consent_diet && m.diet) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'diet\')" class="sg-mbtn">🍽️ 식단</button>');
+          if (r.consent_photo && m.photo) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'photo\')" class="sg-mbtn">📸 비포·애프터</button>');
+          if (r.consent_log && m.log) btns.push('<button type="button" onclick="sgOpenMedia(\'' + r.id + '\',\'log\')" class="sg-mbtn">📝 운동 일지</button>');
+          return '<article class="sg-rcard">' +
+            '<div>' +
+              '<div class="sg-rcard-top"><div><span class="sg-badge-dark">' + r.category + '</span> <span class="sg-badge-amb">' + (r.progress_label || r.status) + '</span></div><span style="color:#94a3b8;">' + r.created_date + '</span></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:12px;color:#64748b;margin-bottom:6px;"><span>' + r.member_label + '</span><button type="button" class="sg-tr-link" onclick="sgOpenCard(\'' + r.trainer_id + '\')">담당: ' + r.trainer_name + ' ↗</button></div>' +
+              '<h3 style="font-size:15px;font-weight:800;color:#0F172A;margin:0 0 10px;">' + r.headline + '</h3>' +
+              '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:12px;color:#475569;line-height:1.6;margin-bottom:10px;">' +
+                (r.q1 ? '<div><b>• 시작·유지 이유:</b> ' + r.q1 + '</div>' : '') +
+                (r.q2 ? '<div><b>• 만족 포인트:</b> ' + r.q2 + '</div>' : '') +
+                (r.q3 ? '<div><b>• 느낀 변화:</b> ' + r.q3 + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:11px;color:#94a3b8;">' + (r.hashtags || '') + '</span><div style="display:flex;gap:4px;flex-wrap:wrap;">' + btns.join('') + '</div></div>' +
+              (r.discount_provided ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0;font-size:10px;color:#94a3b8;">※ 소정의 할인 혜택을 제공받아 작성된 실제 회원 후기입니다.</div>' : '') +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
+
+      window.sgSetCat = function(c) { fCat = c; renderReviews(); };
+      window.sgSetType = function(tp) { fType = tp; renderReviews(); };
+      window.sgSetTr = function(id) { fTr = id; renderReviews(); };
+
+      if (cfg.API_URL) {
+        fetch(cfg.API_URL + "?branch=" + encodeURIComponent(BRANCH))
+          .then(function(r){ return r.json(); })
+          .then(function(j){ if (j.ok && Array.isArray(j.reviews)) allReviews = j.reviews; renderReviews(); })
+          .catch(function(){ renderReviews(); });
+      } else {
+        renderReviews();
+      }
+    })();
+  </script>
 
 </body>
 </html>
