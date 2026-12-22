@@ -524,6 +524,7 @@
   .tr-blogs-list .d{color:#15803D;font-weight:700;}
   .tr-blogs-none p{margin:0 0 7px;font-size:11.2px;color:#475569;line-height:1.6;}
   .tr-blogs-none a.more{font-size:11px;font-weight:800;color:#15803D;text-decoration:none;}
+  .tr-alias{margin:-2px 0 7px;font-size:10.5px;font-weight:700;color:#64748B;letter-spacing:-.01em;line-height:1.4;}
 
   .tr-blog-all{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:#15803D;text-decoration:none;letter-spacing:-.01em;}
   .tr-blog-all:hover,.tr-blog-all:focus-visible{text-decoration:underline;}
