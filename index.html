@@ -77,8 +77,18 @@
       "closes": "18:00"
     }
   ],
+  "specialOpeningHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "opens": "00:00",
+      "closes": "00:00",
+      "validFrom": "2027-01-01",
+      "validThrough": "2027-01-01",
+      "description": "2027년 1월 1일(금) 신정 휴무"
+    }
+  ],
   "additionalProperty": [
-    { "@type": "PropertyValue", "name": "정기휴무", "value": "매월 둘째 주 일요일" },
+    { "@type": "PropertyValue", "name": "정기휴무", "value": "매월 둘째 주 일요일 · 2027년 1월 1일(금) 신정 휴무" },
     { "@type": "PropertyValue", "name": "규모", "value": "300평, 프리웨이트존·머신존·유산소존·스트레칭 공간 분리" },
     { "@type": "PropertyValue", "name": "주요 기구", "value": "스텝밀(천국의 계단) 완비, 러닝머신·프리웨이트·부위별 머신, AI 3D 정밀 체형분석기" },
     { "@type": "PropertyValue", "name": "주차", "value": "영보빌딩(구 영보웨딩건물)·가자연세병원 주차장 3시간 무료 지원 (매장 입구 바로 옆)" },
@@ -246,7 +256,7 @@
       "name": "가좌역 헬스장 찾고 있는데, 가좌역·디지털미디어시티역에서 얼마나 가깝고 운영 시간은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "경의중앙선 가좌역 4번 출구에서 221m(도보 3분) 거리이고, 디지털미디어시티역은 경의중앙선 약 2.3~2.6km(차량 9~10분)·6호선 약 2.5~3.0km(차량 10~12분) 거리입니다. 6호선 증산역은 약 2.4~3.1km(차량 11~13분), 2호선 홍대입구역은 약 2.8~3.1km(차량 9~11분) 거리입니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 상담 예약은 평일 11:00~23:00, 주말 10:00~17:00에 가능합니다."
+        "text": "경의중앙선 가좌역 4번 출구에서 221m(도보 3분) 거리이고, 디지털미디어시티역은 경의중앙선 약 2.3~2.6km(차량 9~10분)·6호선 약 2.5~3.0km(차량 10~12분) 거리입니다. 6호선 증산역은 약 2.4~3.1km(차량 11~13분), 2호선 홍대입구역은 약 2.8~3.1km(차량 9~11분) 거리입니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다. 상담 예약은 평일 11:00~23:00, 주말 10:00~17:00에 가능합니다."
       }
     },
     {
@@ -302,7 +312,7 @@
       "name": "24시간 운영하나요? 주말과 휴무일은 어떻게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 가좌역 4번 출구에서 도보 3분(221m)이고 영보빌딩·가자연세병원 주차장을 3시간 무료로 이용하실 수 있어, 퇴근 후 늦은 시간과 주말 낮 시간대 이용에 적합합니다."
+        "text": "24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다. 가좌역 4번 출구에서 도보 3분(221m)이고 영보빌딩·가자연세병원 주차장을 3시간 무료로 이용하실 수 있어, 퇴근 후 늦은 시간과 주말 낮 시간대 이용에 적합합니다."
       }
     },
     {
@@ -537,6 +547,8 @@
   .key .k{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--gold);}
   .key h3{margin:7px 0 6px;font-size:14px;letter-spacing:-.025em;line-height:1.4;}
   .key p{margin:0;font-size:12px;color:var(--body);line-height:1.6;}
+  .hours-notice{margin:14px 0 0;padding:11px 14px;border:1px solid #FDE68A;border-radius:12px;background:#FFFBEB;font-size:12.5px;line-height:1.65;color:#78350F;}
+  .hours-notice strong{color:#92400E;}
 
   /* ── 바로가기 타일 ── */
   .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;}
@@ -1241,7 +1253,7 @@
 
   <div class="side-foot">
     <b>서울 서대문구 수색로 18</b><br />지하1층 (남가좌동, 영보빌딩)<span class="side-gap"></span>
-    평일 06:00~24:00<br />주말·공휴일 10:00~18:00<span class="side-gap"></span>
+    평일 06:00~24:00<br />주말·공휴일 10:00~18:00<br />2027년 1월 1일(금) 신정 휴무<span class="side-gap"></span>
     <b>영보빌딩·가자연세병원 주차 3시간 무료</b>
   </div>
 </aside>
@@ -1289,11 +1301,13 @@
           <div class="hero-stats">
             <div class="hs"><b>300<small>평</small></b><span>가좌역 최대 규모 · 11년째 운영</span></div>
             <div class="hs"><b>3<small>시간</small></b><span>영보빌딩·가자연세병원 주차 무료</span></div>
-            <div class="hs"><b>06:00<small>~24:00</small></b><span>평일 운영 · 둘째 주 일요일 휴무</span></div>
+            <div class="hs"><b>06:00<small>~24:00</small></b><span>평일 운영 · 둘째 주 일요일·1/1 휴무</span></div>
             <div class="hs"><b>4.86<small>점</small></b><span>네이버 방문자 리뷰 414건</span></div>
           </div>
         </div>
       </div>
+
+      <p class="hours-notice"><strong>2027년 1월 1일(금) 신정 휴무 안내</strong> — 12월 31일(목)은 평일 정상 영업(06:00~24:00)이며, 1월 1일(금) 신정은 휴무입니다.</p>
 
       <div class="key-grid">
         <article class="key">
@@ -1309,7 +1323,7 @@
         <article class="key">
           <div class="k">HOURS</div>
           <h3>평일 06:00~24:00</h3>
-          <p>아침·야간 운동 모두 가능. 주말·공휴일은 10:00~18:00, 둘째 주 일요일 휴무.</p>
+          <p>아침·야간 운동 모두 가능. 주말·공휴일은 10:00~18:00, 둘째 주 일요일 휴무. 2027년 1월 1일(금) 신정은 휴무입니다.</p>
         </article>
         <article class="key">
           <div class="k">TRAINERS</div>
@@ -1343,7 +1357,7 @@
 
       <dl class="facts">
         <div><dt>ADDRESS</dt><dd>서대문구 수색로 18<small>지하1층 · 남가좌동, 영보빌딩</small></dd></div>
-        <div><dt>HOURS</dt><dd>평일 06:00 ~ 24:00<small>주말·공휴일 10:00 ~ 18:00</small></dd></div>
+        <div><dt>HOURS</dt><dd>평일 06:00 ~ 24:00<small>주말·공휴일 10:00 ~ 18:00<br />2027년 1월 1일(금) 신정 휴무</small></dd></div>
         <div><dt>P</dt><dd>영보빌딩·가자연세병원 3시간 무료<small>매장 입구 바로 옆 주차장</small></dd></div>
         <div><dt>TEL</dt><dd>02-6494-0251<small>안심번호 0507-1405-0251</small></dd></div>
       </dl>
@@ -1867,7 +1881,7 @@ PT를 받으면서 가장 크게 느낀 장점 중 하나는 자세 교정입니
 
       <div class="timetable">
         <h3>운영시간 · 상담 예약 가능 시간</h3>
-        <p class="cap">매월 둘째 주 일요일은 정기 휴무입니다.</p>
+        <p class="cap">매월 둘째 주 일요일은 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다.</p>
         <div class="table-wrap">
           <table>
             <caption class="sr-only">스퀘어짐 가좌점 운영시간 및 상담 예약 가능 시간</caption>
@@ -1878,6 +1892,7 @@ PT를 받으면서 가장 크게 느낀 장점 중 하나는 자세 교정입니
               <tr><td class="time">평일</td><td>06:00 ~ 24:00</td><td>11:00 ~ 23:00</td></tr>
               <tr><td class="time">주말·공휴일</td><td>10:00 ~ 18:00</td><td>10:00 ~ 17:00</td></tr>
               <tr><td class="time">정기휴무</td><td colspan="2">매월 둘째 주 일요일</td></tr>
+              <tr><td class="time">신정</td><td colspan="2">2027년 1월 1일(금) 휴무</td></tr>
             </tbody>
           </table>
         </div>
@@ -1913,7 +1928,7 @@ PT를 받으면서 가장 크게 느낀 장점 중 하나는 자세 교정입니
         </details>
         <details class="faq" open>
           <summary><span class="q">Q04</span>가좌역 헬스장 찾고 있는데, 가좌역·디지털미디어시티역에서 얼마나 가깝고 운영 시간은 어떻게 되나요?</summary>
-          <div class="faq-a"><p>경의중앙선 가좌역 4번 출구에서 221m(도보 3분) 거리이고, 디지털미디어시티역은 경의중앙선 약 2.3~2.6km(차량 9~10분)·6호선 약 2.5~3.0km(차량 10~12분) 거리입니다. 6호선 증산역은 약 2.4~3.1km(차량 11~13분), 2호선 홍대입구역은 약 2.8~3.1km(차량 9~11분) 거리입니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 상담 예약은 평일 11:00~23:00, 주말 10:00~17:00에 가능합니다.</p></div>
+          <div class="faq-a"><p>경의중앙선 가좌역 4번 출구에서 221m(도보 3분) 거리이고, 디지털미디어시티역은 경의중앙선 약 2.3~2.6km(차량 9~10분)·6호선 약 2.5~3.0km(차량 10~12분) 거리입니다. 6호선 증산역은 약 2.4~3.1km(차량 11~13분), 2호선 홍대입구역은 약 2.8~3.1km(차량 9~11분) 거리입니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00 운영하며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다. 상담 예약은 평일 11:00~23:00, 주말 10:00~17:00에 가능합니다.</p></div>
         </details>
         <details class="faq" open>
           <summary><span class="q">Q05</span>샤워실·화장실 등 시설 청결과 기구 관리는 어떤가요?</summary>
@@ -1941,7 +1956,7 @@ PT를 받으면서 가장 크게 느낀 장점 중 하나는 자세 교정입니
         </details>
         <details class="faq" open>
           <summary><span class="q">Q11</span>24시간 운영하나요? 주말과 휴무일은 어떻게 되나요?</summary>
-          <div class="faq-a"><p>24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 가좌역 4번 출구에서 도보 3분(221m)이고 영보빌딩·가자연세병원 주차장을 3시간 무료로 이용하실 수 있어, 퇴근 후 늦은 시간과 주말 낮 시간대 이용에 적합합니다.</p></div>
+          <div class="faq-a"><p>24시간 운영은 하지 않습니다. 평일 06:00~24:00, 주말·공휴일 10:00~18:00이며 매월 둘째 주 일요일이 정기 휴무입니다. 2027년 1월 1일(금) 신정은 휴무입니다. 가좌역 4번 출구에서 도보 3분(221m)이고 영보빌딩·가자연세병원 주차장을 3시간 무료로 이용하실 수 있어, 퇴근 후 늦은 시간과 주말 낮 시간대 이용에 적합합니다.</p></div>
         </details>
         <details class="faq" open>
           <summary><span class="q">Q12</span>건물 지하 1층인데 공기나 환기는 괜찮은가요?</summary>
@@ -2044,11 +2059,11 @@ PT를 받으면서 가장 크게 느낀 장점 중 하나는 자세 교정입니
           </div>
           <div class="info-row">
             <div class="lb">영업시간</div>
-            <div class="vl"><b>평일 06:00 ~ 24:00</b><small>주말·공휴일 10:00 ~ 18:00 · 상담 예약 평일 11:00~23:00 / 주말 10:00~17:00</small></div>
+            <div class="vl"><b>평일 06:00 ~ 24:00</b><small>주말·공휴일 10:00 ~ 18:00 · 상담 예약 평일 11:00~23:00 / 주말 10:00~17:00 · 2027년 1월 1일(금) 신정 휴무</small></div>
           </div>
           <div class="info-row">
             <div class="lb">휴무</div>
-            <div class="vl"><b>매월 둘째 주 일요일</b><small>정기 휴무일</small></div>
+            <div class="vl"><b>매월 둘째 주 일요일</b><small>정기 휴무일 · 2027년 1월 1일(금) 신정 휴무</small></div>
           </div>
           <div class="info-row">
             <div class="lb">결제</div>
